@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klarity — Quiet Task &amp; Project Clarity for macOS</title>
+  <meta name="description" content="Klarity is a native SwiftUI task and project manager for macOS. Local-first SQLite speed, desktop widgets, and keyboard-first flow. One-time purchase — no subscriptions." />
+  <meta property="og:title" content="Klarity for macOS — One-Time Purchase, Zero Subscriptions" />
+  <meta property="og:description" content="Native macOS task &amp; project manager built by Tekvora Systems Developers. Download for Apple Silicon &amp; Intel." />
+  <meta property="og:image" content="assets/logo.png" />
+  <link rel="icon" type="image/png" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Sale Announcement Bar -->
+  <div class="sale-banner" role="region" aria-label="Launch Sale">
+    <span class="sale-dot"></span>
+    <span><strong>Launch Sale:</strong> Get Klarity for a <strong>$19 one-time purchase</strong> (50% off $39) — own it forever, no subscriptions.</span>
+    <a href="#pricing" class="sale-banner-link">Claim Launch Price &rarr;</a>
+  </div>
+
+  <!-- Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <img src="assets/logo.png" alt="Klarity icon" class="brand-logo" />
+        <span class="brand-name">Klarity</span>
+        <span class="brand-badge">macOS</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#downloads">Downloads</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://github.com/Tekvora-Systems-Developers/Klarity" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="#downloads" class="btn btn-ghost btn-sm">Download</a>
+        <button type="button" class="btn btn-primary btn-sm" data-open-purchase>Buy Once &mdash; $19</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-pill">
+          <span class="pill-tag">v1.0 &bull; macOS 14+</span>
+          <span>Native SwiftUI &bull; Apple Silicon &amp; Intel</span>
+        </div>
+
+        <h1 class="hero-title">
+          Quiet clarity for everything<br class="hide-mobile" />
+          you need to do.
+        </h1>
+
+        <p class="hero-subtitle">
+          A fast, local-first task and project manager crafted exclusively for macOS.
+          Organize Today, Upcoming, Projects, and Desktop Widgets with zero cloud bloat
+          and <strong>zero monthly subscriptions</strong>.
+        </p>
+
+        <!-- Primary Dual-Architecture Download + One-Time Purchase CTAs -->
+        <div class="hero-cta-group">
+          <a
+            href="https://github.com/Tekvora-Systems-Developers/Klarity/releases/download/v1.0.0/Klarity-AppleSilicon-arm64.dmg"
+            class="btn btn-primary btn-lg download-cta"
+            data-arch="arm64"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>
+              <strong>Download for Apple Silicon</strong>
+              <small>M1 – M4 Macs &bull; 2.5 MB DMG</small>
+            </span>
+          </a>
+
+          <a
+            href="https://github.com/Tekvora-Systems-Developers/Klarity/releases/download/v1.0.0/Klarity-Intel-x86_64.dmg"
+            class="btn btn-secondary btn-lg download-cta"
+            data-arch="x86_64"
+          >
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>
+              <strong>Download for Intel Mac</strong>
+              <small>x86_64 Macs &bull; 2.6 MB DMG</small>
+            </span>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <button type="button" class="link-btn" data-open-purchase>
+            <span class="badge-sale">50% OFF</span> Buy Lifetime License &mdash; <strong>$19 one-time</strong> (Reg. $39)
+          </button>
+          <span class="dot-sep">&bull;</span>
+          <a href="https://github.com/Tekvora-Systems-Developers/Klarity/releases/download/v1.0.0/Klarity-Universal.dmg" class="link-subtle">
+            Download Universal DMG (3.7 MB)
+          </a>
+        </div>
+
+        <!-- Interactive macOS Window Preview -->
+        <div class="app-preview-wrap">
+          <div class="app-window" id="interactiveWindow">
+            <div class="window-titlebar">
+              <div class="traffic-lights" aria-hidden="true">
+                <span class="tl tl-red"></span>
+                <span class="tl tl-yellow"></span>
+                <span class="tl tl-green"></span>
+              </div>
+              <div class="window-controls-left">
+                <button type="button" class="win-icon-btn" id="toggleSlimBtn" title="Toggle Slim Mode (⌘\)">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" width="15" height="15">
+                    <rect x="2.5" y="3.5" width="15" height="13" rx="2"/>
+                    <line x1="7.5" y1="3.5" x2="7.5" y2="16.5"/>
+                  </svg>
+                  <span>Slim Mode</span>
+                </button>
+              </div>
+              <div class="window-title" id="previewWindowTitle">Today</div>
+              <div class="window-controls-right">
+                <button type="button" class="win-icon-btn" id="addPreviewTaskBtn">
+                  <span>+ New To-Do</span>
+                  <kbd>&#8984;N</kbd>
+                </button>
+              </div>
+            </div>
+
+            <div class="window-body">
+              <aside class="win-sidebar" id="previewSidebar">
+                <div class="sidebar-group">
+                  <button type="button" class="sidebar-item active" data-view="today">
+                    <span class="sb-dot sb-yellow">&#9733;</span>
+                    <span>Today</span>
+                    <span class="sb-count" id="countToday">4</span>
+                  </button>
+                  <button type="button" class="sidebar-item" data-view="upcoming">
+                    <span class="sb-dot sb-red">&#128197;</span>
+                    <span>Upcoming</span>
+                    <span class="sb-count">3</span>
+                  </button>
+                  <button type="button" class="sidebar-item" data-view="anytime">
+                    <span class="sb-dot sb-teal">&#9673;</span>
+                    <span>Anytime</span>
+                    <span class="sb-count">5</span>
+                  </button>
+                </div>
+
+                <div class="sidebar-label">Projects</div>
+                <div class="sidebar-group">
+                  <button type="button" class="sidebar-item" data-view="launch">
+                    <span class="pie-mini" id="sidebarPie" style="--p: 50%"></span>
+                    <span>Klarity v1.0 Launch</span>
+                    <span class="sb-count" id="countLaunch">2/4</span>
+                  </button>
+                  <button type="button" class="sidebar-item" data-view="design">
+                    <span class="pie-mini" style="--p: 75%"></span>
+                    <span>Website Refresh</span>
+                    <span class="sb-count">3/4</span>
+                  </button>
+                </div>
+
+                <div class="sidebar-footer">
+                  <span class="sqlite-pill">
+                    <span class="sqlite-dot"></span> Local SQLite Ready
+                  </span>
+                </div>
+              </aside>
+
+              <section class="win-detail">
+                <div class="detail-header">
+                  <div class="detail-heading-row">
+                    <div class="pie-ring" id="detailPie" style="--p: 50%"></div>
+                    <div>
+                      <h2 class="detail-title" id="detailTitle">Today</h2>
+                      <p class="detail-sub" id="detailSub">Interactive preview &mdash; click tasks to check them off</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="quick-add-row" id="quickAddRow" hidden>
+                  <input type="text" id="quickAddInput" placeholder="New To-Do title (press Enter)..." aria-label="New To-Do title" />
+                  <button type="button" class="btn btn-primary btn-xs" id="quickAddSave">Add</button>
+                </div>
+
+                <ul class="task-list" id="previewTaskList">
+                  <!-- Populated by app.js -->
+                </ul>
+              </section>
+            </div>
+          </div>
+          <p class="preview-caption">Interactive live preview of Klarity&rsquo;s native white theme. Try checking off tasks, switching views, or toggling <strong>Slim Mode</strong>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Features Section -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Crafted for macOS 14+</span>
+          <h2 class="section-title">Everything you need. Nothing in your way.</h2>
+          <p class="section-subtitle">
+            Built with pure SwiftUI and local SQLite storage so every keystroke, search, and window opens instantaneously.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <div class="bento-icon">&#9889;</div>
+            <h3>Local-First SQLite Engine</h3>
+            <p>Your tasks, projects, and notes live on your Mac in a fast local SQLite database. No sign-ups, no sync delays, and complete privacy by default.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">&#128421;</div>
+            <h3>Interactive Desktop Widgets</h3>
+            <p>Pin Today or any Project directly onto your desktop with <kbd>&#8679;&#8984;W</kbd> and check off tasks without switching apps.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">&#9000;</div>
+            <h3>Keyboard-First Flow</h3>
+            <p><kbd>&#8984;N</kbd> Quick Entry, <kbd>&#8984;F</kbd> Quick Find, <kbd>&#8679;&#8984;M</kbd> Quick Move, and <kbd>&#8984;\</kbd> Slim Mode keep your hands on the keyboard.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="bento-icon">&#9684;</div>
+            <h3>Standalone Project Windows</h3>
+            <p>Pop any project out into its own dedicated macOS window with live Pie Progress tracking and focus-ready layout.</p>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <div class="bento-icon">&#127912;</div>
+            <h3>Themes, Areas, Tags &amp; Smart Batch Actions</h3>
+            <p>Group projects under Areas, filter by Tags (<kbd>&#8984;T</kbd>), multi-select tasks for batch rescheduling, and switch between crisp Light &amp; Dark themes in Settings (<kbd>&#8984;,</kbd>).</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dual Architecture Downloads Section -->
+    <section id="downloads" class="section section-tinted">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Direct macOS Downloads &bull; v1.0.0</span>
+          <h2 class="section-title">Choose the build for your Mac</h2>
+          <p class="section-subtitle">
+            Native binaries compiled for both Apple Silicon and Intel processors, plus a Universal package. Requires macOS 14.0 (Sonoma) or later.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <div class="download-card download-card-featured">
+            <div class="dl-card-top">
+              <span class="dl-badge dl-badge-blue">Recommended for M-Series</span>
+              <h3>Apple Silicon</h3>
+              <p class="dl-arch">arm64 &bull; M1, M2, M3, M4 Macs</p>
+            </div>
+            <ul class="dl-specs">
+              <li>Native ARM64 binary</li>
+              <li>2.5 MB lightweight DMG</li>
+              <li>macOS 14.0 Sonoma &amp; Sequoia</li>
+            </ul>
+            <a
+              href="https://github.com/Tekvora-Systems-Developers/Klarity/releases/download/v1.0.0/Klarity-AppleSilicon-arm64.dmg"
+              class="btn btn-primary btn-block"
+            >
+              Download Apple Silicon (.dmg)
+            </a>
+          </div>
+
+          <div class="download-card">
+            <div class="dl-card-top">
+              <span class="dl-badge">Intel Processors</span>
+              <h3>Intel Mac</h3>
+              <p class="dl-arch">x86_64 &bull; Intel Core &amp; Xeon Macs</p>
+            </div>
+            <ul class="dl-specs">
+              <li>Native x86_64 binary</li>
+              <li>2.6 MB lightweight DMG</li>
+              <li>macOS 14.0 Sonoma &amp; Sequoia</li>
+            </ul>
+            <a
+              href="https://github.com/Tekvora-Systems-Developers/Klarity/releases/download/v1.0.0/Klarity-Intel-x86_64.dmg"
+              class="btn btn-secondary btn-block"
+            >
+              Download Intel Mac (.dmg)
+            </a>
+          </div>
+
+          <div class="download-card">
+            <div class="dl-card-top">
+              <span class="dl-badge">Both Architectures</span>
+              <h3>Universal Binary</h3>
+              <p class="dl-arch">arm64 + x86_64 &bull; All Macs</p>
+            </div>
+            <ul class="dl-specs">
+              <li>Runs natively on any Mac</li>
+              <li>3.7 MB fat DMG package</li>
+              <li>Ideal for teams &amp; shared drives</li>
+            </ul>
+            <a
+              href="https://github.com/Tekvora-Systems-Developers/Klarity/releases/download/v1.0.0/Klarity-Universal.dmg"
+              class="btn btn-secondary btn-block"
+            >
+              Download Universal (.dmg)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- One-Time Purchase / On Sale Pricing Section -->
+    <section id="pricing" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">Limited-Time Launch Sale</span>
+          <h2 class="section-title">Pay once. Own Klarity forever.</h2>
+          <p class="section-subtitle">
+            Software shouldn&rsquo;t be a monthly rent bill. Lock in the launch sale price for a lifetime macOS license.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Solo License -->
+          <div class="pricing-card pricing-card-highlight">
+            <div class="pricing-ribbon">50% OFF LAUNCH SALE</div>
+            <div class="pricing-header">
+              <h3>Personal License</h3>
+              <p>For one Mac &bull; Apple Silicon or Intel</p>
+            </div>
+            <div class="price-row">
+              <span class="price-old">$39</span>
+              <span class="price-now">$19</span>
+              <span class="price-term">one-time purchase</span>
+            </div>
+            <ul class="pricing-list">
+              <li>Full Klarity v1.0 macOS app (arm64, x86_64 &amp; Universal)</li>
+              <li>All v1.x feature &amp; macOS compatibility updates</li>
+              <li>Unlimited projects, areas, tags &amp; desktop widgets</li>
+              <li>100% offline local SQLite storage &mdash; no account required</li>
+              <li>14-day no-questions-asked refund guarantee</li>
+            </ul>
+            <button type="button" class="btn btn-primary btn-lg btn-block" data-open-purchase data-plan="Personal ($19)">
+              Buy Personal License &mdash; $19
+            </button>
+          </div>
+
+          <!-- Team / Multi-Mac Pack -->
+          <div class="pricing-card">
+            <div class="pricing-header">
+              <h3>Multi-Mac &amp; Studio Pack</h3>
+              <p>Up to 3 Macs &bull; Great for work + home + studio</p>
+            </div>
+            <div class="price-row">
+              <span class="price-old">$79</span>
+              <span class="price-now">$39</span>
+              <span class="price-term">one-time purchase</span>
+            </div>
+            <ul class="pricing-list">
+              <li>Activate on up to 3 Macs (mix Apple Silicon &amp; Intel)</li>
+              <li>Includes Universal DMG for effortless deployment</li>
+              <li>All v1.x updates &amp; priority email support</li>
+              <li>Zero recurring fees or per-seat subscriptions</li>
+              <li>Commercial &amp; team usage included</li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-lg btn-block" data-open-purchase data-plan="Multi-Mac Pack ($39)">
+              Buy 3-Mac Pack &mdash; $39
+            </button>
+          </div>
+        </div>
+
+        <div class="comparison-strip">
+          <div>
+            <strong>Klarity One-Time:</strong> $19 total over 3 years
+          </div>
+          <div class="vs-divider">vs.</div>
+          <div class="muted-text">
+            <strong>Typical Subscription Apps:</strong> $216 – $360 over 3 years
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/logo.png" alt="Klarity" class="footer-logo" />
+        <div>
+          <strong>Klarity for macOS</strong>
+          <p>Crafted by <a href="https://github.com/Tekvora-Systems-Developers" target="_blank" rel="noopener noreferrer">Tekvora Systems Developers</a></p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Tekvora-Systems-Developers/Klarity" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+        <a href="https://github.com/Tekvora-Systems-Developers/Klarity/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="#downloads">Apple Silicon &amp; Intel</a>
+        <a href="#pricing">One-Time Pricing</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Creative One-Time Purchase Modal -->
+  <div class="modal-backdrop" id="purchaseModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close modal">&times;</button>
+      <div class="modal-head">
+        <img src="assets/logo.png" alt="" class="modal-logo" />
+        <div>
+          <span class="badge-sale">LAUNCH SALE &bull; 50% OFF</span>
+          <h3 id="modalTitle">Complete Your One-Time Purchase</h3>
+        </div>
+      </div>
+
+      <div class="modal-plan-box">
+        <span id="selectedPlanLabel">Personal ($19)</span>
+        <strong>One-Time Payment &bull; Lifetime v1.x</strong>
+      </div>
+
+      <label class="field-label" for="modalArchSelect">Preferred Mac Download</label>
+      <select id="modalArchSelect" class="modal-select">
+        <option value="https://github.com/Tekvora-Systems-Developers/Klarity/releases/download/v1.0.0/Klarity-AppleSilicon-arm64.dmg">Apple Silicon (M1–M4) &mdash; 2.5 MB DMG</option>
+        <option value="https://github.com/Tekvora-Systems-Developers/Klarity/releases/download/v1.0.0/Klarity-Intel-x86_64.dmg">Intel Mac (x86_64) &mdash; 2.6 MB DMG</option>
+        <option value="https://github.com/Tekvora-Systems-Developers/Klarity/releases/download/v1.0.0/Klarity-Universal.dmg">Universal (Apple Silicon + Intel) &mdash; 3.7 MB DMG</option>
+      </select>
+
+      <label class="field-label" for="modalEmailInput">Delivery Email (for your license key receipt)</label>
+      <input type="email" id="modalEmailInput" class="modal-input" placeholder="you@domain.com" />
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-primary btn-lg btn-block" id="confirmPurchaseBtn">
+          Generate Instant License &amp; Download
+        </button>
+      </div>
+
+      <div class="license-result" id="licenseResult" hidden>
+        <p class="license-ok"><strong>&#10003; Launch License Reserved!</strong></p>
+        <p class="license-note">Your Klarity DMG is ready to download below. License key preview:</p>
+        <code class="license-code" id="licenseKeyOut">KLR1-TEKV-0000-0000</code>
+        <a id="modalDirectDownload" href="#" class="btn btn-secondary btn-block">Download Klarity DMG Now</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

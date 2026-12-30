@@ -1,0 +1,59 @@
+name: Build & Release Klarity macOS DMGs
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build-macos:
+    name: Build Universal, Apple Silicon & Intel DMGs
+    runs-on: macos-14
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Apple Silicon (arm64) & Intel (x86_64)
+        run: |
+          swift build -c release --arch arm64
+          swift build -c release --arch x86_64
+
+      - name: Package .app bundles and .dmg installers
+        run: |
+          mkdir -p dist
+          make_dmg() {
+            local arch_name="$1"
+            local bin_path="$2"
+            local dmg_name="$3"
+            local app_dir="build_${arch_name}/Klarity.app"
+            rm -rf "build_${arch_name}"
+            mkdir -p "${app_dir}/Contents/MacOS" "${app_dir}/Contents/Resources"
+            cp Info.plist "${app_dir}/Contents/Info.plist"
+            cp "${bin_path}" "${app_dir}/Contents/MacOS/Klarity"
+            chmod +x "${app_dir}/Contents/MacOS/Klarity"
+            cp Resources/AppIcon.icns "${app_dir}/Contents/Resources/AppIcon.icns"
+            codesign --force --deep --sign - "${app_dir}"
+            hdiutil create -volname "Klarity" -srcfolder "${app_dir}" -ov -format UDZO "dist/${dmg_name}"
+          }
+
+          make_dmg "arm64" ".build/arm64-apple-macosx/release/Klarity" "Klarity-AppleSilicon-arm64.dmg"
+          make_dmg "x86_64" ".build/x86_64-apple-macosx/release/Klarity" "Klarity-Intel-x86_64.dmg"
+
+          mkdir -p build_universal
+          lipo -create \
+            .build/arm64-apple-macosx/release/Klarity \
+            .build/x86_64-apple-macosx/release/Klarity \
+            -output build_universal/Klarity
+          make_dmg "universal" "build_universal/Klarity" "Klarity-Universal.dmg"
+
+      - name: Upload DMGs to GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/Klarity-AppleSilicon-arm64.dmg
+            dist/Klarity-Intel-x86_64.dmg
+            dist/Klarity-Universal.dmg

@@ -1,0 +1,15 @@
+# macOS & SwiftPM build artifacts
+.DS_Store
+.build/
+.swiftpm/
+Klarity.app/
+dist/
+
+# IDE
+.vscode/
+*.xcuserdatad/
+*.xcworkspace/
+
+# Secrets / env
+.env
+.env.*
